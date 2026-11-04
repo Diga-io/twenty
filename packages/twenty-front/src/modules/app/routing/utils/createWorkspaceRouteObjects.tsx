@@ -11,10 +11,31 @@ import {
 import { type WorkspaceRouteObject } from '@/app/routing/types/WorkspaceRouteObject';
 import { StandardObjectNamePlural } from '@/object-metadata/types/StandardObjectNamePlural';
 import { RecordIndexSkeletonLoader } from '@/object-record/record-index/components/RecordIndexSkeletonLoader';
+import { SEQUENCE_SHOW_PATH } from '@/sequences/constants/SequenceShowPath';
+import { SEQUENCES_PATH } from '@/sequences/constants/SequencesPath';
+import { TASK_QUEUE_PATH } from '@/sequences/constants/TaskQueuePath';
 
 const GettingStartedPage = lazy(() =>
   import('~/pages/getting-started/GettingStartedPage').then((module) => ({
     default: module.GettingStartedPage,
+  })),
+);
+
+const SequencesPage = lazy(() =>
+  import('~/pages/sequences/SequencesPage').then((module) => ({
+    default: module.SequencesPage,
+  })),
+);
+
+const SequenceShowPage = lazy(() =>
+  import('~/pages/sequences/SequenceShowPage').then((module) => ({
+    default: module.SequenceShowPage,
+  })),
+);
+
+const TaskQueuePage = lazy(() =>
+  import('~/pages/sequences/TaskQueuePage').then((module) => ({
+    default: module.TaskQueuePage,
   })),
 );
 
@@ -129,6 +150,30 @@ export const createWorkspaceRouteObjects = ({
         />
       ),
       handle: { workspaceSurfaces: MAIN_AND_SIDE_PANEL },
+    },
+    {
+      path: SEQUENCES_PATH,
+      element: (
+        <LazyRoute>
+          <SequencesPage />
+        </LazyRoute>
+      ),
+    },
+    {
+      path: SEQUENCE_SHOW_PATH,
+      element: (
+        <LazyRoute>
+          <SequenceShowPage />
+        </LazyRoute>
+      ),
+    },
+    {
+      path: TASK_QUEUE_PATH,
+      element: (
+        <LazyRoute>
+          <TaskQueuePage />
+        </LazyRoute>
+      ),
     },
     {
       path: AppPath.WorkflowCoreShowPage,
