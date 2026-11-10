@@ -12,6 +12,7 @@ import { isLayoutCustomizationModeEnabledState } from '@/layout-customization/st
 import { computeLayoutCustomizationFit } from '@/layout-customization/utils/computeLayoutCustomizationFit';
 import { MobileNavigationBar } from '@/navigation/components/MobileNavigationBar';
 import { PageDragDropProvider } from '@/navigation-menu-item/display/dnd/providers/PageDragDropProvider';
+import { PhoneCallWindow } from '@/phone-call/components/PhoneCallWindow';
 import { NodeDimensionEffect } from '@/ui/utilities/dimensions/components/NodeDimensionEffect';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useIsMobile } from 'twenty-ui/utilities';
@@ -194,6 +195,7 @@ export const DefaultLayout = () => {
                 </PageDragDropProvider>
               </StyledPageContainer>
               {isMobile && <MobileNavigationBar />}
+              <PhoneCallWindow />
             </AppErrorBoundary>
           </StyledLayout>
           {!isMobile && <LayoutCustomizationBar />}
