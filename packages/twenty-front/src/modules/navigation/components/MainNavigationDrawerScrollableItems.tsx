@@ -3,6 +3,7 @@ import { MainNavigationDrawerEmptyState } from '@/navigation/components/MainNavi
 import { useMainNavigationDrawerEmptyState } from '@/navigation/hooks/useMainNavigationDrawerEmptyState';
 import { NavigationDrawerOpenedSection } from '@/navigation-menu-item/display/sections/components/NavigationDrawerOpenedSection';
 import { NAVIGATION_DRAWER_SECTIONS_GAP } from '@/ui/navigation/navigation-drawer/constants/NavigationDrawerSectionsGap';
+import { ProspectingNavigationSection } from '@/sequences/components/ProspectingNavigationSection';
 import { NavigationDrawerWorkspaceSectionSkeletonLoader } from '@/object-metadata/components/NavigationDrawerWorkspaceSectionSkeletonLoader';
 import { useIsFeatureEnabled } from '@/workspace/hooks/useIsFeatureEnabled';
 import { FeatureFlagKey } from '~/generated-metadata/graphql';
@@ -63,6 +64,7 @@ export const MainNavigationDrawerScrollableItems = () => {
       <StyledScrollableItemsContainer isFullHeight={isEmptyStateShown}>
         <NavigationDrawerOpenedSection />
         <GettingStartedOpenedSection />
+        <ProspectingNavigationSection />
         {isNavigationContentShown && (
           <Suspense
             fallback={<NavigationDrawerWorkspaceSectionSkeletonLoader />}
@@ -82,6 +84,7 @@ export const MainNavigationDrawerScrollableItems = () => {
     <StyledScrollableItemsContainer isFullHeight={isEmptyStateShown}>
       <NavigationDrawerOpenedSection />
       <GettingStartedOpenedSection />
+      <ProspectingNavigationSection />
       {isNavigationContentShown && (
         <Suspense fallback={<NavigationDrawerWorkspaceSectionSkeletonLoader />}>
           {!isCustomizableSidebarEnabled && <FavoritesSectionDispatcher />}
